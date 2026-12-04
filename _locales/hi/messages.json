@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "IB शिक्षकों के लिए रीड-ओनली Chrome एक्सटेंशन: कई कक्षाओं में छूटी हुई ManageBac उपस्थिति (ANC) जांचें और सीधे लिंक निर्यात करें।"
+  },
+  "actionTitle": {
+    "message": "ManageBac Attendance Checker खोलें"
+  }
+}

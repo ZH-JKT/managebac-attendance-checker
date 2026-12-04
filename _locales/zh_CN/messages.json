@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "ManageBac 考勤遗漏检查器"
+    "message": "ManageBac Attendance Checker"
   },
   "extDescription": {
     "message": "严格只读批量检查 ManageBac 多个班级的考勤遗漏（ANC/未点名），自动识别已打开的 ManageBac 账号并一键导出遗漏日期链接。"

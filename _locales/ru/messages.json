@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Расширение Chrome только для чтения для учителей IB: пакетная проверка пропущенной посещаемости (ANC) в ManageBac и экспорт ссылок."
+  },
+  "actionTitle": {
+    "message": "Открыть ManageBac Attendance Checker"
+  }
+}

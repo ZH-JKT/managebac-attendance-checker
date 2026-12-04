@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Sambungan Chrome baca-sahaja untuk guru IB: semak kehadiran ManageBac yang tercicir (ANC) secara pukal dan eksport pautan terus."
+  },
+  "actionTitle": {
+    "message": "Buka ManageBac Attendance Checker"
+  }
+}

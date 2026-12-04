@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "IB教員向けの読み取り専用Chrome拡張機能。ManageBacの未入力出席（ANC）を一括確認し、該当日の直接リンクを出力します。"
+  },
+  "actionTitle": {
+    "message": "ManageBac Attendance Checkerを開く"
+  }
+}

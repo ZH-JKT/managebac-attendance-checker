@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Alleen-lezen Chrome-extensie voor IB-docenten: controleer ontbrekende ManageBac-aanwezigheid (ANC) in bulk en exporteer directe links."
+  },
+  "actionTitle": {
+    "message": "ManageBac Attendance Checker openen"
+  }
+}

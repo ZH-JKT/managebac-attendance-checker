@@ -19,6 +19,7 @@ zip -r "${OUT_FILE}" \
   dashboard.html \
   dashboard.css \
   dashboard.js \
+  locales \
   _locales \
   icons/icon16.png \
   icons/icon48.png \

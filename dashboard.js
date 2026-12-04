@@ -24,7 +24,7 @@ const state = {
 };
 
 const els = {
-  btnToggleLang: document.getElementById('btnToggleLang'),
+  langSelect: document.getElementById('langSelect'),
   selectedCountBadge: document.getElementById('selectedCountBadge'),
   sourceTabs: document.querySelectorAll('.tab-btn'),
   sourcePanes: document.querySelectorAll('.source-pane'),
@@ -116,8 +116,20 @@ function applyTeacherMapText() {
   renderResults();
 }
 
+function populateLanguageSelect() {
+  els.langSelect.innerHTML = '';
+  for (const lang of SUPPORTED_LANGUAGES) {
+    const opt = document.createElement('option');
+    opt.value = lang.code;
+    opt.textContent = `🌐 ${lang.label}`;
+    els.langSelect.appendChild(opt);
+  }
+  els.langSelect.value = getLang();
+}
+
 function refreshLanguageUI() {
   applyStaticI18n();
+  els.langSelect.value = getLang();
   updateTeacherMapSummary();
   updateSelectedCount();
   renderMyClassesList();
@@ -153,14 +165,16 @@ async function loadPersistedState() {
   try {
     const data = await chrome.storage.local.get(STORAGE_KEY);
     const saved = data[STORAGE_KEY];
+    const targetLang = saved && saved.lang ? saved.lang : detectSystemLanguage();
+    await loadLanguage(targetLang);
+    populateLanguageSelect();
+    applyStaticI18n();
+
     if (!saved) {
-      applyStaticI18n();
       updateTeacherMapSummary();
       setDefaultDateRangeIfEmpty();
       return;
     }
-    if (saved.lang) setLang(saved.lang);
-    applyStaticI18n();
 
     if (saved.sourceMode) switchSourceTab(saved.sourceMode, false);
     if (Array.isArray(saved.selectedFolderIds)) {
@@ -855,8 +869,8 @@ async function copyMissingList() {
 }
 
 // Event Listeners
-els.btnToggleLang.addEventListener('click', () => {
-  setLang(getLang() === 'zh' ? 'en' : 'zh');
+els.langSelect.addEventListener('change', async () => {
+  await loadLanguage(els.langSelect.value);
   refreshLanguageUI();
   savePersistedState();
 });

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Extensión de Chrome de solo lectura para profesores del IB: revisa asistencias pendientes (ANC) en lote y exporta enlaces directos."
+  },
+  "actionTitle": {
+    "message": "Abrir ManageBac Attendance Checker"
+  }
+}

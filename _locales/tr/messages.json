@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "IB öğretmenleri için salt okunur Chrome uzantısı: ManageBac'te eksik yoklamaları (ANC) topluca kontrol edin ve doğrudan bağlantıları dışa aktarın."
+  },
+  "actionTitle": {
+    "message": "ManageBac Attendance Checker'ı Aç"
+  }
+}

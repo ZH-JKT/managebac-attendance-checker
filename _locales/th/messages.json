@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "ส่วนขยาย Chrome แบบอ่านอย่างเดียวสำหรับครู IB ตรวจสอบการเช็กชื่อที่ตกหล่น (ANC) บน ManageBac แบบกลุ่มพร้อมส่งออกลิงก์โดยตรง"
+  },
+  "actionTitle": {
+    "message": "เปิด ManageBac Attendance Checker"
+  }
+}

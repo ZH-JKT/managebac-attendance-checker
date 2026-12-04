@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Schreibgeschützte Chrome-Erweiterung für IB-Lehrkräfte: Prüft fehlende ManageBac-Anwesenheiten (ANC) im Stapel und exportiert Direktlinks."
+  },
+  "actionTitle": {
+    "message": "ManageBac Attendance Checker öffnen"
+  }
+}

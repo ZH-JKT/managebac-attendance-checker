@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Ekstensi Chrome baca-saja untuk guru IB: periksa absensi ManageBac yang terlewat (ANC) secara massal dan ekspor tautan langsung."
+  },
+  "actionTitle": {
+    "message": "Buka ManageBac Attendance Checker"
+  }
+}

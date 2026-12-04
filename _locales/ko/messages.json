@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "IB 교사를 위한 읽기 전용 Chrome 확장 프로그램: 여러 학급의 ManageBac 미체크 출석(ANC)을 일괄 확인하고 바로가기 링크를 내보냅니다."
+  },
+  "actionTitle": {
+    "message": "ManageBac Attendance Checker 열기"
+  }
+}

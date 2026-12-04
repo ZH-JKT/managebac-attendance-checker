@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Tiện ích Chrome chỉ đọc cho giáo viên IB: kiểm tra hàng loạt điểm danh bị thiếu (ANC) trên ManageBac và xuất liên kết trực tiếp."
+  },
+  "actionTitle": {
+    "message": "Mở ManageBac Attendance Checker"
+  }
+}
