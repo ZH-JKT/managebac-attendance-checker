@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac Attendance Checker"
+  },
+  "extDescription": {
+    "message": "Strictly read-only Chrome extension for IB teachers to batch-check missing ManageBac attendance (ANC) and export direct links."
+  },
+  "actionTitle": {
+    "message": "Open ManageBac Attendance Checker"
+  }
+}

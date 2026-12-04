@@ -251,7 +251,20 @@ const I18N = {
   }
 };
 
-let currentLang = (typeof navigator !== 'undefined' && /^zh/i.test(navigator.language || '')) ? 'zh' : 'en';
+function detectSystemLanguage() {
+  let uiLang = '';
+  try {
+    if (typeof chrome !== 'undefined' && chrome.i18n && typeof chrome.i18n.getUILanguage === 'function') {
+      uiLang = chrome.i18n.getUILanguage() || '';
+    }
+  } catch (_) {}
+  if (!uiLang && typeof navigator !== 'undefined') {
+    uiLang = navigator.language || '';
+  }
+  return /^zh/i.test(uiLang) ? 'zh' : 'en';
+}
+
+let currentLang = detectSystemLanguage();
 
 function setLang(lang) {
   currentLang = lang === 'en' ? 'en' : 'zh';

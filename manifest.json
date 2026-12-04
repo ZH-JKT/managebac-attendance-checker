@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ManageBac Attendance Checker / 考勤遗漏检查器",
-  "version": "1.1.1",
-  "description": "严格只读批量检查 ManageBac 多个班级的考勤遗漏（ANC/未点名），自动识别已打开的 ManageBac 账号并拉取班级列表，支持一键导出遗漏日期链接。",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "1.1.2",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "bookmarks",
     "storage",
@@ -17,7 +18,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "打开 ManageBac 考勤遗漏检查器",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ManageBac 考勤遺漏檢查器"
+  },
+  "extDescription": {
+    "message": "嚴格唯讀批次檢查 ManageBac 多個班級的考勤遺漏（ANC/未點名），自動識別已開啟的 ManageBac 帳號並一鍵匯出遺漏日期連結。"
+  },
+  "actionTitle": {
+    "message": "開啟 ManageBac 考勤遺漏檢查器"
+  }
+}
