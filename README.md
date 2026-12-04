@@ -48,6 +48,13 @@ A strictly **read-only**, privacy-first Chrome Extension for IB / ManageBac teac
 
 ---
 
+## ☕ Support / 支持作者
+
+If this extension saved you time during end-of-term reporting, you can support ongoing maintenance on Ko-fi:
+如果这个插件帮你在期末省下了宝贵时间，欢迎请作者喝杯咖啡：
+
+👉 https://ko-fi.com/hzjkt
+
 ## 🔒 Privacy / 隐私声明
 
 100% local execution in your Chrome browser. Zero backend servers, zero tracking, zero data collection. See [PRIVACY.md](PRIVACY.md) for full details.

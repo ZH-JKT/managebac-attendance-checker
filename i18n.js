@@ -120,6 +120,9 @@ const I18N = {
     csvAllCompleteClass: '共核对 {n} 个班',
     csvAllCompleteNote: '无遗漏考勤',
     copyHeader: 'ManageBac 考勤遗漏清单（{start} 至 {end}，共 {n} 条）',
+    footerCredit: '由 Easy & Fun Mandarin 制作 · 免费开源',
+    footerCoffee: '☕ 请作者喝杯咖啡',
+    footerGithub: 'GitHub 开源主页',
     weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
   },
   en: {
@@ -241,6 +244,9 @@ const I18N = {
     csvAllCompleteClass: '{n} classes checked',
     csvAllCompleteNote: 'No missing attendance',
     copyHeader: 'ManageBac Missing Attendance Report ({start} to {end}, {n} entries)',
+    footerCredit: 'Made by Easy & Fun Mandarin · Free & Open Source',
+    footerCoffee: '☕ Buy Me a Coffee',
+    footerGithub: 'GitHub',
     weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
   }
 };
