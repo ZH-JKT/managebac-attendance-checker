@@ -272,13 +272,13 @@ function matchesClassFuzzy(classItem, rawQuery) {
   const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
 
   return tokens.every((tok) => {
-    // Smart grade token: "7", "8", "9", "10", "11", "12", "g9", "9年级"
-    const gradeMatch = tok.match(/^(?:g|grade)?(\d{1,2})(?:年级)?$/i);
+    // Smart grade token: "7".."12", "g9", "grade9", or CJK grade suffix (\u5e74\u7ea7)
+    const gradeMatch = tok.match(/^(?:g|grade)?(\d{1,2})(?:\u5e74\u7ea7)?$/i);
     if (gradeMatch) {
       const g = parseInt(gradeMatch[1], 10);
       if (g >= 1 && g <= 13) {
         const gradeRegex = new RegExp(
-          `(?:grade\\s*${g}|\\bg\\s*${g}\\b|\\(\\s*${g}\\s*\\)|\\byear\\s*${g}\\b|${g}年级)`,
+          `(?:grade\\s*${g}|\\bg\\s*${g}\\b|\\(\\s*${g}\\s*\\)|\\byear\\s*${g}\\b|${g}\\u5e74\\u7ea7)`,
           'i'
         );
         if (gradeRegex.test(name)) return true;

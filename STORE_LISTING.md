@@ -4,7 +4,7 @@ Use the ready-to-paste text below when submitting `dist/managebac-attendance-che
 
 ---
 
-## 1. Store Listing (商店展示信息)
+## 1. Store Listing
 
 - **Name**: `ManageBac Attendance Checker`
 - **Support / Contact Email**: `info@easyfunmandarin.com`
@@ -23,14 +23,14 @@ Use the ready-to-paste text below when submitting `dist/managebac-attendance-che
 > - **Strictly Read-Only**: Never clicks Save or modifies any attendance mark.
 > - **Automatic Schedule & Multi-Period Support**: Follows ManageBac's own attendance calendar (`Previous Day`), automatically skipping weekends, non-class days, and school breaks, and checks every period pane on multi-period days.
 > - **Direct Links & CSV Export**: Generates a clean list of every missed date with direct ManageBac links, one-click Copy List, UTF-8 CSV export (Excel-ready), and one-click Recheck Missing / Retry Failed classes.
-> - **Bilingual UI (EN / 中文)**: Switch between English and Chinese anytime with one click.
+> - **20-Language Auto-Adaptation**: Automatically adapts to your Chrome/OS language across the top 20 most spoken languages worldwide, with English as default fallback.
 > - **100% Local & Private**: Runs entirely in your browser. Zero external servers, zero tracking, zero data collection.
 >
 > **Note**: This is an independent, community-built productivity tool and is not officially affiliated with ManageBac or Faria Education Group.
 
 ---
 
-## 2. Privacy Practices (隐私与权限说明 — 直接复制粘贴)
+## 2. Privacy Practices
 
 ### Single Purpose Description
 > Batch-audit missing attendance (`ANC` / unmarked sessions) across a teacher's ManageBac classes in read-only mode and generate direct links to missed dates.

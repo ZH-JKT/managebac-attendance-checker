@@ -15,7 +15,7 @@ function parseManageBacClassUrl(rawUrl, fallbackName = '', folderPath = '') {
     origin,
     classId,
     name: fallbackName || `Class ${classId}`,
-    folderPath: folderPath || '未分组',
+    folderPath: folderPath || 'Ungrouped',
     attendanceBaseUrl: `${origin}/teacher/classes/${classId}/attendance/marks`
   };
 }
@@ -44,10 +44,10 @@ function diffDaysYMD(a, b) {
   return Math.round((ta - tb) / 86400000);
 }
 
-function getWeekdayZh(ymd) {
+function getWeekdayEn(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
   const day = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
-  return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][day];
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day];
 }
 
 function isDateInAllowedRanges(ymd, allowedRanges) {
@@ -67,7 +67,7 @@ async function loadManageBacBookmarkFolders() {
   function walk(node, pathParts) {
     if (!node.children) return;
     const currentPath = node.title ? [...pathParts, node.title] : pathParts;
-    const pathLabel = currentPath.join(' / ') || '书签根目录';
+    const pathLabel = currentPath.join(' / ') || 'Bookmarks Root';
 
     const directClasses = [];
     const seenInFolder = new Set();
@@ -87,7 +87,7 @@ async function loadManageBacBookmarkFolders() {
     if (directClasses.length > 0) {
       folders.push({
         id: node.id,
-        title: node.title || '未命名文件夹',
+        title: node.title || 'Untitled Folder',
         path: pathLabel,
         classes: directClasses
       });
@@ -151,7 +151,7 @@ async function fetchMyClassesFromManageBac(origin, scope = 'my', onPageProgress 
       credentials: 'include'
     });
     if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status} 获取班级列表失败`);
+      throw new Error(`HTTP ${resp.status} failed to load class list`);
     }
     const finalUrl = resp.url || '';
     if (finalUrl.includes('/login') || finalUrl.includes('/sign_in')) {
@@ -203,7 +203,7 @@ async function fetchMyClassesFromManageBac(origin, scope = 'my', onPageProgress 
   return results;
 }
 
-// 2b. Resolve teacher strictly from 2627 自查表 mapping (never from ManageBac multi-teacher list).
+// 2b. Resolve teacher from optional local custom teacher mapping (never from ManageBac multi-teacher list).
 function resolveTeacherForClass(classItem, resolvedClassName) {
   if (typeof lookupTeacherFromSelfCheck === 'function') {
     return lookupTeacherFromSelfCheck(classItem?.name, resolvedClassName, classItem?.folderPath);
@@ -243,7 +243,7 @@ async function extractAttendanceFromLiveDOM() {
       return {
         ok: false,
         errorCode: 'RATE_LIMITED',
-        message: '触发 ManageBac 频率限制 (429)，正在自动等待重试',
+        message: 'ManageBac rate limit (HTTP 429), retrying automatically',
         url: href
       };
     }
@@ -252,7 +252,7 @@ async function extractAttendanceFromLiveDOM() {
       return {
         ok: false,
         errorCode: 'NOT_FOUND',
-        message: '页面不存在 (404)，请检查该书签链接是否为有效班级',
+        message: 'Page not found (404). Please verify this class link is valid.',
         url: href
       };
     }
@@ -261,7 +261,7 @@ async function extractAttendanceFromLiveDOM() {
       return {
         ok: false,
         errorCode: 'FORBIDDEN',
-        message: '无权限访问该班级考勤 (403)',
+        message: 'Access denied to this class attendance page (403)',
         url: href
       };
     }
@@ -269,7 +269,7 @@ async function extractAttendanceFromLiveDOM() {
     return {
       ok: false,
       errorCode: 'NO_ATTENDANCE_PAGE',
-      message: `未找到考勤控件（页面标题: ${title || '无'}；片段: ${bodyText.slice(0, 80)}）`,
+      message: `Attendance control not found (title: ${title || 'none'}; snippet: ${bodyText.slice(0, 80)})`,
       url: href
     };
   }
@@ -443,7 +443,7 @@ function navigateTabAndWait(tabId, url, timeoutMs = 25000) {
       if (!settled) {
         settled = true;
         chrome.tabs.onUpdated.removeListener(onUpdated);
-        reject(new Error(`页面加载超时 (${Math.round(timeoutMs / 1000)}s)`));
+        reject(new Error(`Page load timed out (${Math.round(timeoutMs / 1000)}s)`));
       }
     }, timeoutMs);
 
@@ -469,7 +469,7 @@ function navigateTabAndWait(tabId, url, timeoutMs = 25000) {
         // Ignore stale about:blank complete events from newly created tabs
         if (!currentUrl || currentUrl === 'about:blank') return;
         if (currentUrl.startsWith('chrome-error://')) {
-          finish(new Error('网络错误或页面无法访问'));
+          finish(new Error('Network error or page unreachable'));
           return;
         }
         // Only resolve once we've seen loading OR the tab is on the ManageBac origin
@@ -498,7 +498,7 @@ async function inspectDateInTab(tabId, attendanceBaseUrl, targetDate, maxRetries
       });
       const res = execResults && execResults[0] && execResults[0].result;
       if (!res) {
-        throw new Error('脚本返回为空');
+        throw new Error('Empty script result');
       }
       // Automatic exponential backoff if ManageBac returns HTTP 429 Rate Limit
       if (!res.ok && res.errorCode === 'RATE_LIMITED' && attempt < maxRetries) {
@@ -515,7 +515,7 @@ async function inspectDateInTab(tabId, attendanceBaseUrl, targetDate, maxRetries
       }
     }
   }
-  throw lastErr || new Error('读取考勤页失败');
+  throw lastErr || new Error('Failed to read attendance page');
 }
 
 // 5. Scan a single class across [startDate, endDate] using a reusable background tab.
@@ -559,7 +559,7 @@ async function scanSingleClass({
       if (isMissing) {
         missingDays.push({
           date: d,
-          weekday: getWeekdayZh(d),
+          weekday: getWeekdayEn(d),
           totalMarks: dayData.totalMarks,
           ancCount: dayData.ancCount,
           unmarkedCount: dayData.unmarkedCount,
@@ -648,7 +648,7 @@ async function scanSingleClass({
   if (!current || !current.ok) {
     return {
       status: control.stopped ? 'stopped' : 'error',
-      error: current?.message || '无法定位有效上课日期',
+      error: current?.message || 'Could not locate a valid scheduled class date',
       classItem,
       resolvedClassName,
       teacher: resolveTeacherForClass(classItem, resolvedClassName),
@@ -785,7 +785,7 @@ async function runBatchScan({
             totalClasses: classes.length,
             totalDaysScanned,
             totalMissingEntries,
-            activeInfo: `已完成: ${res.resolvedClassName}`
+            activeInfo: `Done: ${res.resolvedClassName}`
           });
         }
       }

@@ -56,8 +56,8 @@ function setCustomTeacherMapFromText(rawText) {
     const classLabel = parts[0].trim();
     const teacherName = parts[1].trim();
     if (!classLabel || !teacherName) continue;
-    // Skip header rows
-    if (/^(class|班级)/i.test(classLabel) && /^(teacher|教师|老师)/i.test(teacherName)) continue;
+    // Skip header rows (English or CJK "Class" / "Teacher")
+    if (/^(class|\u73ed\u7ea7)/i.test(classLabel) && /^(teacher|\u6559\u5e08|\u8001\u5e08)/i.test(teacherName)) continue;
 
     customTeacherExact.set(classLabel.toLowerCase(), teacherName);
     const code = normalizeClassCode(classLabel);

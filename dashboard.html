@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +18,7 @@
       </div>
       <div class="topbar-right">
         <div class="safety-badge" data-i18n="safetyBadge">🔒 Strictly Read-Only · 100% Local · No Data Uploaded</div>
-        <select id="langSelect" class="input lang-btn" style="width: auto;" aria-label="Language" title="Language / 语言"></select>
+        <select id="langSelect" class="input lang-btn" style="width: auto;" aria-label="Language" title="Language"></select>
       </div>
     </header>
 
@@ -26,113 +26,113 @@
       <!-- Left / Setup Panel -->
       <section class="panel setup-panel">
         <div class="panel-header">
-          <h2 data-i18n="step1Title">1. 选择要检查的班级</h2>
-          <span id="selectedCountBadge" class="badge badge-primary">已选 0 个班</span>
+          <h2 data-i18n="step1Title">1. Select Classes to Check</h2>
+          <span id="selectedCountBadge" class="badge badge-primary">0 selected</span>
         </div>
 
         <div class="source-tabs" role="tablist">
-          <button class="tab-btn active" data-source="myclasses" type="button" data-i18n="tabAutoMB">自动识别 MB</button>
-          <button class="tab-btn" data-source="bookmarks" type="button" data-i18n="tabBookmarks">Chrome 书签</button>
-          <button class="tab-btn" data-source="manual" type="button" data-i18n="tabManual">手动粘贴</button>
+          <button class="tab-btn active" data-source="myclasses" type="button" data-i18n="tabAutoMB">Auto-Detect MB</button>
+          <button class="tab-btn" data-source="bookmarks" type="button" data-i18n="tabBookmarks">Bookmarks</button>
+          <button class="tab-btn" data-source="manual" type="button" data-i18n="tabManual">Paste URLs</button>
         </div>
 
         <!-- Source 1 (Default): Auto-Detect ManageBac Classes -->
         <div id="source-myclasses" class="source-pane active">
           <div class="input-row">
-            <input id="mbOriginInput" class="input" type="url" value="" data-i18n-placeholder="mbOriginPlaceholder" placeholder="打开 ManageBac 后自动识别学校网址">
-            <button id="btnFetchMyClasses" class="btn btn-secondary" type="button" data-i18n="btnSearchClasses">搜索班级</button>
+            <input id="mbOriginInput" class="input" type="url" value="" data-i18n-placeholder="mbOriginPlaceholder" placeholder="Auto-detected when ManageBac is open">
+            <button id="btnFetchMyClasses" class="btn btn-secondary" type="button" data-i18n="btnSearchClasses">Load Classes</button>
           </div>
           <div class="pane-toolbar" style="margin-top: 8px;">
             <select id="mbScopeSelect" class="input" style="width: auto; padding: 4px 8px; font-size: 12.5px;">
-              <option value="my" selected data-i18n="scopeMy">My Classes（我的班级）</option>
-              <option value="all" data-i18n="scopeAll">All Classes（全校班级）</option>
+              <option value="my" selected data-i18n="scopeMy">My Classes</option>
+              <option value="all" data-i18n="scopeAll">All Classes</option>
             </select>
             <div class="toolbar-right">
-              <button id="btnSelectVisibleClasses" class="btn btn-sm btn-secondary" type="button">✓ 一键全选</button>
-              <button id="btnClearMyClasses" class="btn btn-sm btn-secondary" type="button" data-i18n="btnDeselectAll">✕ 取消全选</button>
+              <button id="btnSelectVisibleClasses" class="btn btn-sm btn-secondary" type="button">✓ Select All</button>
+              <button id="btnClearMyClasses" class="btn btn-sm btn-secondary" type="button" data-i18n="btnDeselectAll">✕ Deselect All</button>
             </div>
           </div>
           <div class="programme-filter-bar">
             <label class="prog-chip"><input id="chkProgMYP" type="checkbox" checked> MYP <span id="countProgMYP" class="prog-count">0</span></label>
             <label class="prog-chip"><input id="chkProgDP" type="checkbox" checked> DP <span id="countProgDP" class="prog-count">0</span></label>
-            <label class="prog-chip"><input id="chkProgOTHER" type="checkbox" checked> <span data-i18n="progOther">其他</span> <span id="countProgOTHER" class="prog-count">0</span></label>
+            <label class="prog-chip"><input id="chkProgOTHER" type="checkbox" checked> <span data-i18n="progOther">Other</span> <span id="countProgOTHER" class="prog-count">0</span></label>
           </div>
-          <input id="filterMyClassesInput" class="input" type="search" data-i18n-placeholder="filterClassesPlaceholder" placeholder="筛选班级名称（如 Grade 9 / Chinese / Math）..." style="margin-bottom: 6px; padding: 6px 9px; font-size: 12.5px;">
-          <div id="myClassesStatus" class="helper-text" data-i18n="detectingMB">正在检测已打开的 ManageBac 标签页…</div>
+          <input id="filterMyClassesInput" class="input" type="search" data-i18n-placeholder="filterClassesPlaceholder" placeholder="Filter classes (e.g. Grade 9 / Chinese / Math)..." style="margin-bottom: 6px; padding: 6px 9px; font-size: 12.5px;">
+          <div id="myClassesStatus" class="helper-text" data-i18n="detectingMB">Looking for an open ManageBac tab…</div>
           <div id="myClassesList" class="class-checklist">
-            <div class="empty-hint" data-i18n="emptyMyClasses">请先在 Chrome 中打开并登录你的 ManageBac 页面，插件会自动识别并列出你的所有班级。</div>
+            <div class="empty-hint" data-i18n="emptyMyClasses">Open and sign in to ManageBac in another Chrome tab — this extension will automatically detect your school and list your classes.</div>
           </div>
         </div>
 
         <!-- Source 2: Bookmarks -->
         <div id="source-bookmarks" class="source-pane">
           <div class="pane-toolbar">
-            <button id="btnRefreshBookmarks" class="btn btn-sm btn-ghost" type="button" data-i18n="btnRefreshBookmarks">↻ 刷新书签</button>
+            <button id="btnRefreshBookmarks" class="btn btn-sm btn-ghost" type="button" data-i18n="btnRefreshBookmarks">↻ Refresh Bookmarks</button>
             <div class="toolbar-right">
-              <button id="btnSelectAllFolders" class="btn btn-sm btn-secondary" type="button" data-i18n="btnSelectAllSimple">✓ 一键全选</button>
-              <button id="btnClearFolders" class="btn btn-sm btn-secondary" type="button" data-i18n="btnDeselectAll">✕ 取消全选</button>
+              <button id="btnSelectAllFolders" class="btn btn-sm btn-secondary" type="button" data-i18n="btnSelectAllSimple">✓ Select All</button>
+              <button id="btnClearFolders" class="btn btn-sm btn-secondary" type="button" data-i18n="btnDeselectAll">✕ Deselect All</button>
             </div>
           </div>
           <div id="bookmarkFolderList" class="folder-list">
-            <div class="empty-hint" data-i18n="scanningBookmarks">正在扫描 Chrome 书签...</div>
+            <div class="empty-hint" data-i18n="scanningBookmarks">Scanning Chrome bookmarks...</div>
           </div>
         </div>
 
         <!-- Source 3: Manual -->
         <div id="source-manual" class="source-pane">
-          <label class="field-label" for="manualUrlsInput" data-i18n="manualLabel">每行粘贴一个 ManageBac 班级链接</label>
+          <label class="field-label" for="manualUrlsInput" data-i18n="manualLabel">Paste one ManageBac class URL per line</label>
           <textarea id="manualUrlsInput" class="textarea" rows="7" placeholder="https://your-school.managebac.com/teacher/classes/12345678/attendance/marks&#10;https://your-school.managebac.com/teacher/classes/12345679"></textarea>
-          <div id="manualParseInfo" class="helper-text" data-i18n="manualInfo">自动识别网址中的班级 ID 并去重。</div>
+          <div id="manualParseInfo" class="helper-text" data-i18n="manualInfo">Automatically extracts class IDs and removes duplicates.</div>
         </div>
 
         <hr class="divider">
 
         <div class="panel-header">
-          <h2 data-i18n="step2Title">2. 日期范围与扫描设置</h2>
+          <h2 data-i18n="step2Title">2. Date Range &amp; Scan Settings</h2>
         </div>
 
         <div class="form-grid">
           <div class="form-group">
-            <label class="field-label" for="startDateInput" data-i18n="startDateLabel">开始日期</label>
+            <label class="field-label" for="startDateInput" data-i18n="startDateLabel">Start Date</label>
             <input id="startDateInput" class="input" type="date">
           </div>
           <div class="form-group">
-            <label class="field-label" for="endDateInput" data-i18n="endDateLabel">结束日期</label>
+            <label class="field-label" for="endDateInput" data-i18n="endDateLabel">End Date</label>
             <input id="endDateInput" class="input" type="date">
           </div>
         </div>
 
         <div class="form-group" style="margin-top: 12px;">
-          <label class="field-label" for="concurrencySelect" data-i18n="concurrencyLabel">并发后台标签页数（扫完自动关闭）</label>
+          <label class="field-label" for="concurrencySelect" data-i18n="concurrencyLabel">Background Worker Tabs (auto-closed after scan)</label>
           <select id="concurrencySelect" class="input">
-            <option value="2" data-i18n="conc2">2 个（最温和 · 防限流）</option>
-            <option value="3" selected data-i18n="conc3">3 个（推荐 · 稳定防 429 限流）</option>
-            <option value="4" data-i18n="conc4">4 个（较快）</option>
-            <option value="5" data-i18n="conc5">5 个（极速 · 偶发限流会自动重试）</option>
+            <option value="2" data-i18n="conc2">2 tabs (Gentlest · safest against rate limits)</option>
+            <option value="3" selected data-i18n="conc3">3 tabs (Recommended · stable)</option>
+            <option value="4" data-i18n="conc4">4 tabs (Faster)</option>
+            <option value="5" data-i18n="conc5">5 tabs (Fastest · auto-retries on 429)</option>
           </select>
         </div>
 
         <details class="teacher-map-details" style="margin-top: 12px;">
           <summary id="teacherMapSummary" class="field-label" style="cursor: pointer; user-select: none;">
-            ▸ 自定义老师对照表（可选 · 未配置）
+            ▸ Custom Teacher Mapping (Optional · Not set)
           </summary>
           <div style="margin-top: 6px;">
-            <textarea id="teacherMapInput" class="textarea" rows="4" data-i18n-placeholder="teacherMapPlaceholder" placeholder="可直接从 Excel / Google Sheet 复制两列粘贴（班级 + 老师）：&#10;G9 Phase 5B	Mr. Zhang&#10;G8 Phase 3A	Ms. Li"></textarea>
-            <div class="helper-text" data-i18n="teacherMapHelp">仅保存在你的本地浏览器中，用于将遗漏结果自动匹配到任课老师。</div>
+            <textarea id="teacherMapInput" class="textarea" rows="4" data-i18n-placeholder="teacherMapPlaceholder" placeholder="Copy &amp; paste 2 columns (Class + Teacher) from Excel / Google Sheets:&#10;G9 Phase 5B	Mr. Zhang&#10;G8 Phase 3A	Ms. Li"></textarea>
+            <div class="helper-text" data-i18n="teacherMapHelp">Stored locally in your browser only. Matches missed dates to each class teacher.</div>
           </div>
         </details>
 
         <div class="action-buttons">
-          <button id="btnStartScan" class="btn btn-primary btn-lg" type="button" data-i18n="btnStartScan">开始检查</button>
-          <button id="btnPauseScan" class="btn btn-secondary" type="button" disabled data-i18n="btnPause">暂停</button>
-          <button id="btnStopScan" class="btn btn-danger" type="button" disabled data-i18n="btnStop">停止</button>
+          <button id="btnStartScan" class="btn btn-primary btn-lg" type="button" data-i18n="btnStartScan">Start Scan</button>
+          <button id="btnPauseScan" class="btn btn-secondary" type="button" disabled data-i18n="btnPause">Pause</button>
+          <button id="btnStopScan" class="btn btn-danger" type="button" disabled data-i18n="btnStop">Stop</button>
         </div>
 
         <button id="btnRecheckMissing" class="btn btn-outline btn-full" type="button" style="display: none; margin-top: 10px;"></button>
         <button id="btnRetryFailed" class="btn btn-danger btn-full" type="button" style="display: none; margin-top: 8px;"></button>
 
         <p class="footnote" data-i18n="footnote">
-          提示：扫描期间会在后台静默打开少量非激活标签页读取实时考勤状态，请勿手动关闭它们，检查结束或停止时会自动清理。
+          Note: A few inactive background tabs will open during scanning to read live attendance status and will close automatically when finished.
         </p>
       </section>
 
@@ -140,26 +140,26 @@
       <section class="panel results-panel">
         <!-- Auth Alert Banner -->
         <div id="authAlert" class="alert alert-warning" style="display: none;">
-          <strong data-i18n="authAlertTitle">需要登录 ManageBac：</strong>
-          <span data-i18n="authAlertBody">检测到当前未登录或会话已过期。请先在浏览器中打开并登录你的 ManageBac，然后再点击「搜索班级」或「开始检查」。</span>
+          <strong data-i18n="authAlertTitle">ManageBac Sign-In Required:</strong>
+          <span data-i18n="authAlertBody">You are not signed in or your session expired. Please sign in to ManageBac in Chrome, then click "Load Classes" or "Start Scan".</span>
         </div>
 
         <!-- Stats Row -->
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-label" data-i18n="statClassesLabel">班级进度</div>
+            <div class="stat-label" data-i18n="statClassesLabel">Classes Checked</div>
             <div class="stat-value" id="statClasses">0 / 0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label" data-i18n="statDaysLabel">已核对课次</div>
+            <div class="stat-label" data-i18n="statDaysLabel">Sessions Audited</div>
             <div class="stat-value" id="statDays">0</div>
           </div>
           <div class="stat-card stat-card-warn">
-            <div class="stat-label" data-i18n="statMissingLabel">发现遗漏</div>
+            <div class="stat-label" data-i18n="statMissingLabel">Missing Found</div>
             <div class="stat-value" id="statMissing">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label" data-i18n="statTimeLabel">已用 / 预计剩余</div>
+            <div class="stat-label" data-i18n="statTimeLabel">Elapsed / ETA</div>
             <div class="stat-value stat-value-sm" id="statTime">00:00 / --:--</div>
           </div>
         </div>
@@ -169,24 +169,24 @@
           <div class="progress-track">
             <div id="progressBar" class="progress-fill" style="width: 0%;"></div>
           </div>
-          <div id="progressText" class="progress-text" data-i18n="progressReady">就绪：打开并登录 ManageBac 后，插件会自动拉取你的所有班级。</div>
+          <div id="progressText" class="progress-text" data-i18n="progressReady">Ready: Open and sign in to ManageBac to auto-load your classes.</div>
         </div>
 
         <!-- Results Toolbar -->
         <div class="results-toolbar">
           <div class="view-tabs">
             <button class="view-tab active" data-view="missing" type="button">
-              <span data-i18n="viewMissing">遗漏明细</span> <span id="missingTabCount" class="pill pill-warn">0</span>
+              <span data-i18n="viewMissing">Missing Attendance</span> <span id="missingTabCount" class="pill pill-warn">0</span>
             </button>
             <button class="view-tab" data-view="overview" type="button">
-              <span data-i18n="viewOverview">全部班级总览</span> <span id="overviewTabCount" class="pill">0</span>
+              <span data-i18n="viewOverview">All Classes Overview</span> <span id="overviewTabCount" class="pill">0</span>
             </button>
           </div>
 
           <div class="export-actions">
-            <input id="searchResultsInput" class="input input-sm" type="search" data-i18n-placeholder="searchResultsPlaceholder" placeholder="筛选班级/老师/分组/日期...">
-            <button id="btnCopyList" class="btn btn-sm btn-secondary" type="button" disabled data-i18n="btnCopyList">复制遗漏清单</button>
-            <button id="btnExportCsv" class="btn btn-sm btn-primary" type="button" disabled data-i18n="btnExportCsv">导出 CSV</button>
+            <input id="searchResultsInput" class="input input-sm" type="search" data-i18n-placeholder="searchResultsPlaceholder" placeholder="Filter class / teacher / group / date...">
+            <button id="btnCopyList" class="btn btn-sm btn-secondary" type="button" disabled data-i18n="btnCopyList">Copy List</button>
+            <button id="btnExportCsv" class="btn btn-sm btn-primary" type="button" disabled data-i18n="btnExportCsv">Export CSV</button>
           </div>
         </div>
 
@@ -196,17 +196,17 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th data-i18n="thGroup">分组 / 来源</th>
-                  <th data-i18n="thClass">班级名称</th>
-                  <th data-i18n="thTeacher">任课老师</th>
-                  <th data-i18n="thMissingDate">遗漏日期</th>
-                  <th data-i18n="thMissingDetail">未点名情况</th>
-                  <th data-i18n="thDirectLink">直达链接</th>
+                  <th data-i18n="thGroup">Group / Source</th>
+                  <th data-i18n="thClass">Class Name</th>
+                  <th data-i18n="thTeacher">Teacher</th>
+                  <th data-i18n="thMissingDate">Missed Date</th>
+                  <th data-i18n="thMissingDetail">Missing Details</th>
+                  <th data-i18n="thDirectLink">Direct Link</th>
                 </tr>
               </thead>
               <tbody id="missingTableBody">
                 <tr>
-                  <td colspan="6" class="empty-cell" data-i18n="emptyNotStarted">尚未开始检查</td>
+                  <td colspan="6" class="empty-cell" data-i18n="emptyNotStarted">No scan run yet</td>
                 </tr>
               </tbody>
             </table>
@@ -219,18 +219,18 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th data-i18n="thGroup">分组 / 来源</th>
-                  <th data-i18n="thClass">班级名称</th>
-                  <th data-i18n="thTeacher">任课老师</th>
-                  <th data-i18n="thStatus">状态</th>
-                  <th data-i18n="thCheckedDays">已查排课日</th>
-                  <th data-i18n="thMissingDays">遗漏天数</th>
-                  <th data-i18n="thAttendanceHome">考勤主页</th>
+                  <th data-i18n="thGroup">Group / Source</th>
+                  <th data-i18n="thClass">Class Name</th>
+                  <th data-i18n="thTeacher">Teacher</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thCheckedDays">Scheduled Days</th>
+                  <th data-i18n="thMissingDays">Missed Days</th>
+                  <th data-i18n="thAttendanceHome">Attendance Page</th>
                 </tr>
               </thead>
               <tbody id="overviewTableBody">
                 <tr>
-                  <td colspan="7" class="empty-cell" data-i18n="emptyNotStarted">尚未开始检查</td>
+                  <td colspan="7" class="empty-cell" data-i18n="emptyNotStarted">No scan run yet</td>
                 </tr>
               </tbody>
             </table>
@@ -241,11 +241,11 @@
 
     <footer class="app-footer">
       <div class="footer-left">
-        <span data-i18n="footerCredit">由 Easy &amp; Fun Mandarin 制作 · 免费开源</span>
+        <span data-i18n="footerCredit">Made by Easy &amp; Fun Mandarin · Free &amp; Open Source</span>
         <span class="footer-sep">·</span>
-        <a class="footer-link" href="https://github.com/ZH-JKT/managebac-attendance-checker" target="_blank" rel="noopener noreferrer" data-i18n="footerGithub">GitHub 开源主页</a>
+        <a class="footer-link" href="https://github.com/ZH-JKT/managebac-attendance-checker" target="_blank" rel="noopener noreferrer" data-i18n="footerGithub">GitHub</a>
       </div>
-      <a class="coffee-btn" href="https://ko-fi.com/hzjkt" target="_blank" rel="noopener noreferrer" data-i18n="footerCoffee">☕ 请作者喝杯咖啡</a>
+      <a class="coffee-btn" href="https://ko-fi.com/hzjkt" target="_blank" rel="noopener noreferrer" data-i18n="footerCoffee">☕ Buy Me a Coffee</a>
     </footer>
   </div>
 
