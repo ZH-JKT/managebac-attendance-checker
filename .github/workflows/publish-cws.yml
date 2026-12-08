@@ -7,81 +7,78 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Submit for review / publish after upload (true/false)'
-        required: true
-        default: 'true'
-        type: choice
-        options:
-          - 'true'
-          - 'false'
+        description: 'Submit for review and publish on approval'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chrome-web-store-publish
+  cancel-in-progress: false
 
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Build extension zip
+      - name: Build and verify extension ZIP
         run: |
-          chmod +x ./package.sh
-          ./package.sh
-          ZIP_FILE=$(ls -1 dist/managebac-attendance-checker-v*.zip | head -n 1)
-          echo "ZIP_FILE=${ZIP_FILE}" >> "$GITHUB_ENV"
-          echo "Built: ${ZIP_FILE}"
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag does not match manifest version"; exit 1
+          fi
+          bash package.sh
+          zip_file="dist/managebac-attendance-checker-v$version.zip"
+          unzip -tq "$zip_file"
+          cmp manifest.json <(unzip -p "$zip_file" manifest.json)
+          echo "ZIP_FILE=$zip_file" >> "$GITHUB_ENV"
+          echo "Verified $zip_file"
 
-      - name: Get Chrome Web Store OAuth access token
+      - name: Upload to Chrome Web Store API v2
         env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
           CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          CWS_PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
         run: |
-          TOKEN_RESPONSE=$(curl -sS -X POST "https://oauth2.googleapis.com/token" \
-            -d "client_id=${CWS_CLIENT_ID}" \
-            -d "client_secret=${CWS_CLIENT_SECRET}" \
-            -d "refresh_token=${CWS_REFRESH_TOKEN}" \
-            -d "grant_type=refresh_token")
-
-          ACCESS_TOKEN=$(echo "${TOKEN_RESPONSE}" | python3 -c 'import sys, json; d=json.load(sys.stdin); print(d.get("access_token",""))')
-          if [ -z "${ACCESS_TOKEN}" ]; then
-            echo "Failed to obtain access token:"
-            echo "${TOKEN_RESPONSE}"
-            exit 1
-          fi
-          echo "::add-mask::${ACCESS_TOKEN}"
-          echo "CWS_ACCESS_TOKEN=${ACCESS_TOKEN}" >> "$GITHUB_ENV"
-
-      - name: Upload zip package to Chrome Web Store
-        env:
-          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
-        run: |
-          UPLOAD_RESPONSE=$(curl -sS -X PUT \
-            -H "Authorization: Bearer ${CWS_ACCESS_TOKEN}" \
-            -H "x-goog-api-version: 2" \
-            -T "${ZIP_FILE}" \
-            "https://www.googleapis.com/upload/chromewebstore/v1.1/items/${CWS_EXTENSION_ID}")
-
-          echo "Upload response: ${UPLOAD_RESPONSE}"
-          UPLOAD_STATE=$(echo "${UPLOAD_RESPONSE}" | python3 -c 'import sys, json; print(json.load(sys.stdin).get("uploadState",""))')
-          if [ "${UPLOAD_STATE}" != "SUCCESS" ]; then
-            echo "Chrome Web Store upload failed!"
-            exit 1
-          fi
-
-      - name: Publish / Submit for review
-        if: ${{ github.event_name == 'push' || inputs.publish == 'true' }}
-        env:
-          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
-        run: |
-          PUBLISH_RESPONSE=$(curl -sS -X POST \
-            -H "Authorization: Bearer ${CWS_ACCESS_TOKEN}" \
-            -H "x-goog-api-version: 2" \
-            -H "Content-Length: 0" \
-            "https://www.googleapis.com/chromewebstore/v1.1/items/${CWS_EXTENSION_ID}/publish")
-
-          echo "Publish response: ${PUBLISH_RESPONSE}"
-          STATUS=$(echo "${PUBLISH_RESPONSE}" | python3 -c 'import sys, json; print(",".join(json.load(sys.stdin).get("status",[])))')
-          if [[ "${STATUS}" != *"OK"* && "${STATUS}" != *"ITEM_PENDING_REVIEW"* ]]; then
-            echo "Chrome Web Store publish failed!"
-            exit 1
+          set -euo pipefail
+          for key in CWS_PUBLISHER_ID CWS_EXTENSION_ID CWS_CLIENT_ID CWS_CLIENT_SECRET CWS_REFRESH_TOKEN; do
+            if [[ -z "${!key}" ]]; then echo "::error::Missing $key"; exit 1; fi
+          done
+          [[ "$CWS_PUBLISHER_ID" =~ ^[A-Za-z0-9_-]+$ ]]
+          [[ "$CWS_EXTENSION_ID" =~ ^[a-p]{32}$ ]]
+          token=$(curl --silent --show-error --fail --max-time 30 https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$CWS_CLIENT_ID" \
+            --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
+            --data-urlencode "refresh_token=$CWS_REFRESH_TOKEN" \
+            --data 'grant_type=refresh_token' | jq -er '.access_token | strings | select(length > 0)')
+          echo "::add-mask::$token"
+          base=https://chromewebstore.googleapis.com
+          resource="publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID"
+          cws() { curl --silent --show-error --fail --max-time 90 -H "Authorization: Bearer $token" "$@"; }
+          upload=$(cws -X POST -H 'Content-Type: application/zip' --data-binary "@$ZIP_FILE" "$base/upload/v2/$resource:upload")
+          state=$(jq -er '.uploadState' <<<"$upload")
+          for attempt in {1..12}; do
+            [[ "$state" == IN_PROGRESS ]] || break
+            sleep 5
+            status=$(cws "$base/v2/$resource:fetchStatus")
+            state=$(jq -r '.lastAsyncUploadState // "IN_PROGRESS"' <<<"$status")
+          done
+          echo "Upload state: $state"
+          [[ "$state" == SUCCEEDED ]]
+          if [[ "$CWS_PUBLISH" == true ]]; then
+            published=$(cws -X POST -H 'Content-Type: application/json' --data '{"publishType":"DEFAULT_PUBLISH","skipReview":false,"blockOnWarnings":true}' "$base/v2/$resource:publish")
+            state=$(jq -er '.state' <<<"$published")
+            echo "Submission state: $state"
+            [[ "$state" == PENDING_REVIEW || "$state" == PUBLISHED ]]
           fi
