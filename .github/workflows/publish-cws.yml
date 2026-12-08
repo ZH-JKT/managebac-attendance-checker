@@ -69,7 +69,7 @@ jobs:
           upload=$(cws -X POST -H 'Content-Type: application/zip' --data-binary "@$ZIP_FILE" "$base/upload/v2/$resource:upload")
           state=$(jq -er '.uploadState' <<<"$upload")
           for attempt in {1..12}; do
-            [[ "$state" == IN_PROGRESS ]] || break
+            [[ "$state" == IN_PROGRESS || "$state" == UPLOAD_IN_PROGRESS ]] || break
             sleep 5
             status=$(cws "$base/v2/$resource:fetchStatus")
             state=$(jq -r '.lastAsyncUploadState // "IN_PROGRESS"' <<<"$status")
